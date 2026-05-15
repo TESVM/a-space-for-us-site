@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A Space For Us — Youth Empowerment Series</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Boogaloo&family=Lilita+One&family=Space+Grotesk:wght@300;400;500;600;700&family=Permanent+Marker&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --purple: #7B2FBE;
+    --gold: #F5C518;
+    --pink: #FF3CAC;
+    --cyan: #00D4FF;
+    --orange: #FF6B35;
+    --green: #39FF14;
+    --dark: #0D0D0D;
+    --card-bg: rgba(255,255,255,0.05);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--dark);
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* === NOISE OVERLAY === */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(245,197,24,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    background: linear-gradient(90deg, var(--gold), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+  }
+
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-weight: 700 !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255,60,172,0.4) !important;
+    color: #fff !important;
+  }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 40px 60px;
+    text-align: center;
+  }
+
+  /* Brick wall background */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-color: #1a1008;
+    background-image:
+      /* mortar lines horizontal */
+      repeating-linear-gradient(
+        180deg,
+        transparent,
+        transparent 28px,
+        rgba(0,0,0,0.55) 28px,
+        rgba(0,0,0,0.55) 32px
+      ),
+      /* mortar lines vertical even rows */
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 58px,
+        rgba(0,0,0,0.45) 58px,
+        rgba(0,0,0,0.45) 62px
+      );
+    background-size: 62px 32px;
+  }
+
+  /* brick color overlay */
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 90% 70% at 50% 30%, rgba(123,47,190,0.55) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 50% at 15% 60%, rgba(255,60,172,0.35) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 50% at 85% 60%, rgba(0,212,255,0.3) 0%, transparent 55%),
+      radial-gradient(ellipse 80% 40% at 50% 100%, rgba(245,197,24,0.2) 0%, transparent 60%);
+  }
+
+  /* paint splatters */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle 120px at 8% 20%, rgba(255,60,172,0.5) 0%, transparent 70%),
+      radial-gradient(circle 90px at 92% 15%, rgba(0,212,255,0.55) 0%, transparent 70%),
+      radial-gradient(circle 70px at 5% 75%, rgba(245,197,24,0.45) 0%, transparent 70%),
+      radial-gradient(circle 80px at 95% 80%, rgba(123,47,190,0.5) 0%, transparent 70%),
+      radial-gradient(circle 50px at 50% 5%, rgba(57,255,20,0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* floating graffiti letters bg */
+  .hero-graffiti {
+    position: absolute;
+    font-family: 'Permanent Marker', cursive;
+    opacity: 0.06;
+    pointer-events: none;
+    user-select: none;
+    animation: floatDrift 8s ease-in-out infinite;
+    color: #fff;
+  }
+  .hero-graffiti:nth-child(1) { font-size: 20rem; top: -6rem; left: -4rem; color: var(--gold); animation-delay: 0s; }
+  .hero-graffiti:nth-child(2) { font-size: 14rem; bottom: 2%; right: -4rem; color: var(--cyan); animation-delay: 2s; }
+  .hero-graffiti:nth-child(3) { font-size: 10rem; top: 35%; left: 55%; color: var(--pink); animation-delay: 4s; }
+
+  @keyframes floatDrift {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+  }
+
+  /* === SILHOUETTES === */
+  .silhouette-left, .silhouette-right {
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .silhouette-left { left: 0; width: clamp(160px, 18vw, 260px); }
+  .silhouette-right { right: 0; width: clamp(160px, 18vw, 260px); }
+
+  /* paint drip decorations */
+  .drip-left, .drip-right {
+    position: absolute;
+    top: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  .drip-left { left: 0; }
+  .drip-right { right: 0; transform: scaleX(-1); }
+
+  /* spray can dots scattered */
+  .spray-dot {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sprayPulse 3s ease-in-out infinite;
+  }
+  @keyframes sprayPulse {
+    0%,100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.15); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,197,24,0.15);
+    border: 2px solid rgba(245,197,24,0.5);
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeInUp 0.8s ease forwards;
+    opacity: 0;
+    position: relative;
+    z-index: 5;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  .hero-title {
+    font-family: 'Rubik Dirt', cursive;
+    font-size: clamp(4.5rem, 13vw, 11rem);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    animation: fadeInUp 0.8s 0.2s ease forwards;
+    opacity: 0;
+    position: relative;
+    z-index: 5;
+    filter: url(#paintFilter);
+  }
+
+  .hero-title .line1 {
+    display: block;
+    color: #fff;
+    text-shadow:
+      -3px -3px 0 rgba(255,255,255,0.15),
+      4px 4px 0 rgba(0,0,0,0.6),
+      6px 6px 12px rgba(0,0,0,0.8);
+    -webkit-text-stroke: 2px rgba(255,255,255,0.2);
+    paint-order: stroke fill;
+  }
+
+  .hero-title .line2 {
+    display: block;
+    color: var(--gold);
+    text-shadow:
+      -2px -2px 0 #c8960a,
+      3px 3px 0 rgba(0,0,0,0.7),
+      0 0 30px rgba(245,197,24,0.5),
+      5px 5px 10px rgba(0,0,0,0.9);
+    -webkit-text-stroke: 2px #c8960a;
+    paint-order: stroke fill;
+    transform: rotate(-1.5deg) skewX(-2deg);
+    display: inline-block;
+  }
+
+  .hero-title .line2-wrap {
+    display: block;
+    overflow: visible;
+  }
+
+  .hero-title .line3 {
+    display: block;
+    color: var(--cyan);
+    text-shadow:
+      -3px -3px 0 #0085a0,
+      4px 4px 0 rgba(0,0,0,0.7),
+      0 0 40px rgba(0,212,255,0.6),
+      6px 6px 14px rgba(0,0,0,0.9);
+    -webkit-text-stroke: 2px #006d87;
+    paint-order: stroke fill;
+    transform: rotate(1deg);
+    display: inline-block;
+  }
+
+  .hero-title .line3-wrap {
+    display: block;
+  }
+
+  /* Paint splatter behind title */
+  .title-wrap {
+    position: relative;
+    display: inline-block;
+    z-index: 5;
+  }
+
+  .title-image {
+    display: block;
+    width: min(100%, 980px);
+    height: auto;
+    border-radius: 18px;
+    box-shadow:
+      0 20px 60px rgba(0,0,0,0.45),
+      0 0 0 2px rgba(255,255,255,0.08);
+    animation: fadeInUp 0.8s 0.2s ease forwards;
+    opacity: 0;
+  }
+
+  .paint-splat {
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .paint-splat-1 {
+    top: -20px; left: -30px;
+    width: 120%; height: 160%;
+    opacity: 0.18;
+    background: radial-gradient(ellipse 80% 40% at 30% 40%, var(--pink), transparent),
+                radial-gradient(ellipse 50% 60% at 70% 60%, var(--purple), transparent);
+    filter: blur(18px);
+  }
+
+  /* Brush stroke highlights behind title words */
+  .line2 { position: relative; }
+  .line2::before {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: -8px; right: -8px;
+    height: 55%;
+    background: linear-gradient(90deg, transparent 2%, rgba(245,197,24,0.25) 15%, rgba(245,197,24,0.3) 50%, rgba(245,197,24,0.25) 85%, transparent 98%);
+    transform: rotate(-1.5deg) skewX(-3deg);
+    border-radius: 4px;
+    z-index: -1;
+    filter: blur(2px);
+  }
+  .line3 { position: relative; }
+  .line3::before {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: -10px; right: -10px;
+    height: 50%;
+    background: linear-gradient(90deg, transparent 2%, rgba(0,212,255,0.2) 15%, rgba(0,212,255,0.28) 50%, rgba(0,212,255,0.2) 85%, transparent 98%);
+    transform: rotate(1deg) skewX(2deg);
+    border-radius: 4px;
+    z-index: -1;
+    filter: blur(2px);
+  }
+  .nav-logo { font-family: 'Rubik Dirt', cursive !important; }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: rgba(255,255,255,0.9);
+    max-width: 600px;
+    margin: 20px auto 36px;
+    line-height: 1.7;
+    font-weight: 500;
+    animation: fadeInUp 0.8s 0.4s ease forwards;
+    opacity: 0;
+    position: relative;
+    z-index: 5;
+    background: rgba(0,0,0,0.45);
+    padding: 12px 24px;
+    border-radius: 8px;
+    backdrop-filter: blur(6px);
+    border-left: 3px solid var(--gold);
+  }
+
+  .hero-tagline strong { color: var(--gold); font-weight: 700; }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInUp 0.8s 0.6s ease forwards;
+    opacity: 0;
+    position: relative;
+    z-index: 5;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 4px 20px rgba(123,47,190,0.4);
+    letter-spacing: 0.5px;
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 36px rgba(255,60,172,0.5);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.3);
+    transition: border-color 0.25s, background 0.25s;
+    letter-spacing: 0.5px;
+  }
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    background: rgba(245,197,24,0.1);
+    color: var(--gold);
+  }
+
+  .hero-dates {
+    margin-top: 40px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInUp 0.8s 0.8s ease forwards;
+    opacity: 0;
+    position: relative;
+    z-index: 5;
+    margin-bottom: 60px;
+  }
+
+  .date-chip {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .date-chip:hover {
+    background: rgba(245,197,24,0.1);
+    border-color: var(--gold);
+  }
+  .date-chip .date-day { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--gold); line-height: 1; }
+  .date-chip .date-time { color: rgba(255,255,255,0.6); font-size: 0.8rem; font-weight: 500; }
+
+  /* === SECTION TITLE === */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+  .accent { color: var(--gold); }
+  .accent-pink { color: var(--pink); }
+  .accent-cyan { color: var(--cyan); }
+
+  section { position: relative; z-index: 1; }
+
+  /* === GROUPS SECTION === */
+  .groups {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .groups-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .groups-header p {
+    margin-top: 16px;
+    color: rgba(255,255,255,0.6);
+    font-size: 1.1rem;
+  }
+
+  .groups-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .group-card {
+    border-radius: 24px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .group-card:hover { transform: translateY(-6px); }
+
+  .group-card.girls {
+    background: linear-gradient(135deg, rgba(255,60,172,0.15), rgba(123,47,190,0.25));
+    border: 1px solid rgba(255,60,172,0.3);
+  }
+  .group-card.boys {
+    background: linear-gradient(135deg, rgba(0,212,255,0.12), rgba(57,255,20,0.1));
+    border: 1px solid rgba(0,212,255,0.3);
+  }
+
+  .group-card::before {
+    content: attr(data-symbol);
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    font-size: 8rem;
+    opacity: 0.08;
+    line-height: 1;
+  }
+
+  .group-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .girls .group-label { color: var(--pink); }
+  .boys .group-label { color: var(--cyan); }
+
+  .group-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 3px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .girls h3 { color: var(--pink); }
+  .boys h3 { color: var(--cyan); }
+
+  .group-theme {
+    font-style: italic;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+  }
+
+  .group-desc {
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+
+  /* === WEEKS SECTION === */
+  .weeks-section {
+    padding: 100px 40px;
+    background: linear-gradient(180deg, transparent, rgba(123,47,190,0.08), transparent);
+  }
+
+  .weeks-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .weeks-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .weeks-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .week-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .week-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .week-card:nth-child(1):hover { border-color: var(--pink); }
+  .week-card:nth-child(2):hover { border-color: var(--cyan); }
+  .week-card:nth-child(3):hover { border-color: var(--gold); }
+  .week-card:nth-child(4):hover { border-color: var(--green); }
+
+  .week-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    line-height: 1;
+    opacity: 0.15;
+    position: absolute;
+    top: 8px;
+    right: 16px;
+  }
+
+  .week-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  .week-card h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .week-card:nth-child(1) h4 { color: var(--pink); }
+  .week-card:nth-child(2) h4 { color: var(--cyan); }
+  .week-card:nth-child(3) h4 { color: var(--gold); }
+  .week-card:nth-child(4) h4 { color: var(--green); }
+
+  .week-card p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  /* === WHAT YOU GET === */
+  .perks {
+    padding: 80px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .perks-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .perk-chip {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .perk-chip:hover {
+    background: rgba(245,197,24,0.12);
+    border-color: var(--gold);
+    transform: scale(1.04);
+  }
+  .perk-chip span:first-child { font-size: 1.3rem; }
+
+  /* === SIGNUP SECTION === */
+  .signup-section {
+    padding: 100px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .signup-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 50%, rgba(123,47,190,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .signup-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .signup-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .signup-header p {
+    color: rgba(255,255,255,0.65);
+    margin-top: 16px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .form-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 28px;
+    padding: 48px 44px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(255,255,255,0.4)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+
+  .form-group select option { background: #1a1a2e; color: #fff; }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--purple);
+    background: rgba(123,47,190,0.1);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+  }
+
+  .checkbox-label input[type="checkbox"] {
+    display: none;
+  }
+
+  .custom-check {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: transparent;
+    margin-top: 2px;
+  }
+
+  .checkbox-label input:checked ~ .custom-check {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    border-color: transparent;
+  }
+  .checkbox-label input:checked ~ .custom-check::after {
+    content: '✓';
+    font-size: 12px;
+    color: #fff;
+    font-weight: 800;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, opacity 0.25s;
+    box-shadow: 0 8px 30px rgba(123,47,190,0.45);
+    text-transform: uppercase;
+  }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(255,60,172,0.5);
+  }
+  .submit-btn:active { transform: translateY(0); }
+
+  .form-note {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+  }
+
+  /* === SUCCESS STATE === */
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeInUp 0.5s ease forwards;
+  }
+
+  .success-emoji { font-size: 4rem; margin-bottom: 20px; display: block; }
+
+  .success-state h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .success-state p {
+    color: rgba(255,255,255,0.65);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* === LOCATION SECTION === */
+  .location {
+    padding: 80px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .location-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 48px;
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    text-align: left;
+  }
+
+  .loc-item h4 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .loc-item p {
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+
+  /* === FOOTER === */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 40px;
+    text-align: center;
+    color: rgba(255,255,255,0.35);
+    font-size: 0.85rem;
+  }
+
+  footer strong { color: var(--gold); }
+
+  .footer-tagline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.2);
+    margin-bottom: 16px;
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === MARQUEE === */
+  .marquee-wrap {
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    padding: 14px 0;
+    margin: 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    animation: marqueeScroll 18s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.9);
+    padding: 0 32px;
+  }
+
+  .marquee-item .dot { color: var(--gold); margin-right: 32px; }
+
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .groups-grid { grid-template-columns: 1fr; }
+    .weeks-grid { grid-template-columns: 1fr 1fr; }
+    .form-card { padding: 32px 24px; }
+    .form-row { grid-template-columns: 1fr; }
+    .location-card { grid-template-columns: 1fr; }
+    .groups, .weeks-section, .perks, .signup-section, .location { padding-left: 20px; padding-right: 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .weeks-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">A Space For Us</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#sessions">Sessions</a>
+    <a href="#signup">Sign Up</a>
+    <a href="#signup" class="nav-cta">Register Now →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <span class="hero-graffiti">★</span>
+  <span class="hero-graffiti">US</span>
+  <span class="hero-graffiti">♥</span>
+
+  <!-- SVG paint/rough filter -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="paintFilter" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="2" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+        <feComposite in="displaced" in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- GIRL SILHOUETTE LEFT -->
+  <svg class="silhouette-left" viewBox="0 0 220 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+    <!-- paint splatter behind girl -->
+    <ellipse cx="110" cy="260" rx="130" ry="280" fill="rgba(255,60,172,0.12)"/>
+    <circle cx="60" cy="120" r="55" fill="rgba(255,60,172,0.08)"/>
+    <!-- graffiti heart -->
+    <path d="M30 420 C30 410 20 400 30 390 C40 380 50 390 55 400 C60 390 70 380 80 390 C90 400 80 410 70 420 L55 435 Z" fill="none" stroke="#F5C518" stroke-width="3" opacity="0.7"/>
+    <!-- girl body silhouette -->
+    <!-- head with afro puffs -->
+    <circle cx="110" cy="68" r="32" fill="#111"/>
+    <!-- afro puff left -->
+    <circle cx="82" cy="52" r="22" fill="#111"/>
+    <!-- afro puff right -->
+    <circle cx="138" cy="52" r="22" fill="#111"/>
+    <!-- neck -->
+    <rect x="103" y="96" width="14" height="18" fill="#111"/>
+    <!-- hoop earring -->
+    <circle cx="78" cy="74" r="7" fill="none" stroke="#F5C518" stroke-width="2.5" opacity="0.9"/>
+    <!-- shoulder/torso - fitted top -->
+    <path d="M72 114 C60 120 52 140 50 180 L170 180 C168 140 160 120 148 114 C138 108 82 108 72 114Z" fill="#111"/>
+    <!-- arms -->
+    <path d="M52 130 C38 155 32 185 36 215 C40 225 52 226 56 216 C58 195 62 168 72 148Z" fill="#111"/>
+    <path d="M168 130 C182 155 188 185 184 215 C180 225 168 226 164 216 C162 195 158 168 148 148Z" fill="#111"/>
+    <!-- hand left raised slightly - confident pose -->
+    <ellipse cx="36" cy="222" rx="10" ry="13" fill="#111"/>
+    <ellipse cx="184" cy="222" rx="10" ry="13" fill="#111"/>
+    <!-- wide leg pants -->
+    <path d="M50 180 L46 340 C44 355 52 360 62 358 L98 200Z" fill="#1a1a1a"/>
+    <path d="M170 180 L174 340 C176 355 168 360 158 358 L122 200Z" fill="#1a1a1a"/>
+    <!-- center torso fill -->
+    <rect x="98" y="180" width="24" height="20" fill="#111"/>
+    <!-- shoes -->
+    <ellipse cx="55" cy="362" rx="22" ry="10" fill="#222"/>
+    <ellipse cx="163" cy="362" rx="22" ry="10" fill="#222"/>
+    <!-- sneaker detail -->
+    <path d="M35 358 Q55 350 75 358 L72 370 Q55 375 38 370Z" fill="#333"/>
+    <path d="M143 358 Q163 350 183 358 L180 370 Q163 375 146 370Z" fill="#333"/>
+    <!-- crown above head -->
+    <path d="M88 28 L94 10 L103 22 L110 6 L117 22 L126 10 L132 28Z" fill="none" stroke="#7B2FBE" stroke-width="2.5" stroke-linejoin="round" opacity="0.85"/>
+    <!-- spray can in hand -->
+    <rect x="28" y="228" width="10" height="24" rx="3" fill="#FF3CAC" opacity="0.8"/>
+    <rect x="30" y="225" width="6" height="6" rx="1" fill="#ccc" opacity="0.7"/>
+    <!-- mini spray dots -->
+    <circle cx="14" cy="224" r="3" fill="#FF3CAC" opacity="0.5"/>
+    <circle cx="8" cy="218" r="2" fill="#FF3CAC" opacity="0.35"/>
+    <circle cx="18" cy="213" r="2.5" fill="#FF3CAC" opacity="0.4"/>
+  </svg>
+
+  <!-- BOY SILHOUETTE RIGHT -->
+  <svg class="silhouette-right" viewBox="0 0 220 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+    <!-- paint splatter behind boy -->
+    <ellipse cx="110" cy="260" rx="130" ry="280" fill="rgba(0,212,255,0.1)"/>
+    <!-- graffiti crown -->
+    <path d="M140 420 L146 402 L155 414 L162 398 L169 414 L178 402 L184 420Z" fill="none" stroke="#7B2FBE" stroke-width="3" opacity="0.7"/>
+    <!-- boy head - natural hair -->
+    <circle cx="110" cy="65" r="34" fill="#111"/>
+    <!-- hair texture top -->
+    <path d="M80 50 Q90 35 110 32 Q130 35 140 50 Q132 40 110 38 Q88 40 80 50Z" fill="#1a1a1a"/>
+    <!-- neck -->
+    <rect x="103" y="96" width="14" height="18" fill="#111"/>
+    <!-- hoodie body - slightly loose fit -->
+    <path d="M68 114 C54 122 44 148 42 185 L178 185 C176 148 166 122 152 114 C140 106 80 106 68 114Z" fill="#1a1a1a"/>
+    <!-- hoodie pocket -->
+    <rect x="85" y="155" width="50" height="24" rx="4" fill="#222"/>
+    <!-- hood detail -->
+    <path d="M76 114 C70 100 75 82 85 78 C95 74 125 74 135 78 C145 82 150 100 144 114Z" fill="#222"/>
+    <!-- arms - one slightly raised -->
+    <path d="M44 148 C30 175 26 208 30 235 C34 245 48 246 52 235 C54 210 58 180 68 155Z" fill="#111"/>
+    <path d="M176 148 C190 175 194 208 190 235 C186 245 172 246 168 235 C166 210 162 180 152 155Z" fill="#111"/>
+    <!-- hands -->
+    <ellipse cx="30" cy="242" rx="11" ry="14" fill="#111"/>
+    <ellipse cx="190" cy="242" rx="11" ry="14" fill="#111"/>
+    <!-- baggy jeans -->
+    <path d="M42 185 L36 355 C34 372 44 378 56 375 L100 200Z" fill="#222"/>
+    <path d="M178 185 L184 355 C186 372 176 378 164 375 L120 200Z" fill="#222"/>
+    <!-- jeans center -->
+    <rect x="100" y="185" width="20" height="22" fill="#1a1a1a"/>
+    <!-- belt -->
+    <rect x="42" y="183" width="136" height="9" rx="3" fill="#333"/>
+    <rect x="104" y="181" width="12" height="13" rx="2" fill="#F5C518" opacity="0.7"/>
+    <!-- chunky sneakers -->
+    <path d="M32 370 Q52 360 72 370 L68 386 Q50 394 30 386Z" fill="#333"/>
+    <path d="M148 370 Q168 360 188 370 L184 386 Q166 394 146 386Z" fill="#333"/>
+    <rect x="32" y="375" width="40" height="8" rx="2" fill="#444"/>
+    <rect x="148" y="375" width="40" height="8" rx="2" fill="#444"/>
+    <!-- shoe swoosh detail -->
+    <path d="M36 373 Q52 368 68 373" fill="none" stroke="#00D4FF" stroke-width="2" opacity="0.6"/>
+    <path d="M152 373 Q168 368 184 373" fill="none" stroke="#00D4FF" stroke-width="2" opacity="0.6"/>
+    <!-- phone in right hand -->
+    <rect x="183" y="248" width="13" height="22" rx="3" fill="#333" opacity="0.9"/>
+    <rect x="185" y="251" width="9" height="15" rx="1" fill="#00D4FF" opacity="0.4"/>
+  </svg>
+
+  <!-- SCATTERED SPRAY DOTS -->
+  <div class="spray-dot" style="width:8px;height:8px;background:var(--pink);top:12%;left:22%;opacity:0.7;animation-delay:0s"></div>
+  <div class="spray-dot" style="width:5px;height:5px;background:var(--gold);top:18%;left:18%;opacity:0.5;animation-delay:0.5s"></div>
+  <div class="spray-dot" style="width:10px;height:10px;background:var(--cyan);top:9%;right:20%;opacity:0.65;animation-delay:1s"></div>
+  <div class="spray-dot" style="width:6px;height:6px;background:var(--purple);top:22%;right:16%;opacity:0.6;animation-delay:1.5s"></div>
+  <div class="spray-dot" style="width:12px;height:12px;background:var(--gold);top:6%;left:45%;opacity:0.4;animation-delay:0.8s"></div>
+  <div class="spray-dot" style="width:4px;height:4px;background:var(--green);top:15%;left:38%;opacity:0.6;animation-delay:2s"></div>
+  <div class="spray-dot" style="width:7px;height:7px;background:var(--pink);top:30%;right:26%;opacity:0.45;animation-delay:0.3s"></div>
+
+  <div class="hero-badge">🎨 Mental Health Awareness Month · May 2025</div>
+
+  <div class="title-wrap">
+    <img
+      src="./title-art.png"
+      alt="A Space For Us graffiti title artwork"
+      class="title-image"
+    />
+  </div>
+
+  <p class="hero-tagline">
+    A <strong>Youth Empowerment Series</strong> just for you — where you can talk, grow, heal, and figure out who you are without judgment. Real conversations. Real people. Real support.
+  </p>
+
+  <div class="hero-btns">
+    <a href="#signup" class="btn-primary">✍️ Sign Me Up</a>
+    <a href="#sessions" class="btn-secondary">See What's Inside →</a>
+  </div>
+
+  <div class="hero-dates">
+    <div class="date-chip">
+      <span class="date-day">MAY 22</span>
+      <span class="date-time">Thursday · 7:00 PM</span>
+    </div>
+    <div class="date-chip">
+      <span class="date-day">MAY 24</span>
+      <span class="date-time">Saturday · 5:00 PM</span>
+    </div>
+    <div class="date-chip">
+      <span class="date-day">MAY 29</span>
+      <span class="date-time">Thursday · 7:00 PM</span>
+    </div>
+    <div class="date-chip">
+      <span class="date-day">MAY 30</span>
+      <span class="date-time">Friday · 7:00 PM</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">YOU MATTER <span class="dot">★</span></span>
+    <span class="marquee-item">YOUR VOICE MATTERS <span class="dot">★</span></span>
+    <span class="marquee-item">THIS IS A SPACE FOR US <span class="dot">★</span></span>
+    <span class="marquee-item">FREE EVENT · AGES 12–18 <span class="dot">★</span></span>
+    <span class="marquee-item">FOOD · GAMES · PRIZES · GIVEAWAYS <span class="dot">★</span></span>
+    <span class="marquee-item">YOU MATTER <span class="dot">★</span></span>
+    <span class="marquee-item">YOUR VOICE MATTERS <span class="dot">★</span></span>
+    <span class="marquee-item">THIS IS A SPACE FOR US <span class="dot">★</span></span>
+    <span class="marquee-item">FREE EVENT · AGES 12–18 <span class="dot">★</span></span>
+    <span class="marquee-item">FOOD · GAMES · PRIZES · GIVEAWAYS <span class="dot">★</span></span>
+  </div>
+</div>
+
+<!-- GROUPS SECTION -->
+<section id="about">
+  <div class="groups">
+    <div class="groups-header reveal">
+      <div class="section-title">TWO <span class="accent">GROUPS.</span><br>ONE <span class="accent-pink">COMMUNITY.</span></div>
+      <p>Separate spaces for young women and young men — because your experience is yours.</p>
+    </div>
+
+    <div class="groups-grid reveal">
+      <div class="group-card girls" data-symbol="♀">
+        <div class="group-label">A Space For Us:</div>
+        <h3>Girls ♥</h3>
+        <div class="group-theme">"Knowing My Worth"</div>
+        <p class="group-desc">A place to grow, be heard, and discover your worth. We talk about identity, confidence, social media pressure, friendships, boundaries, and building a future you're proud of.</p>
+      </div>
+
+      <div class="group-card boys" data-symbol="♂">
+        <div class="group-label">A Space For Us:</div>
+        <h3>Boys ♛</h3>
+        <div class="group-theme">"Strength With Purpose"</div>
+        <p class="group-desc">A place to build strength, character, and purpose. We talk about what it really means to be strong, how to handle pressure and emotions, and what kind of man you want to become.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SESSIONS -->
+<section id="sessions">
+  <div class="weeks-section">
+    <div class="weeks-inner">
+      <div class="weeks-header reveal">
+        <div class="section-title">FOUR <span class="accent-cyan">SESSIONS.</span><br>FOUR <span class="accent">BREAKTHROUGHS.</span></div>
+      </div>
+
+      <div class="weeks-grid">
+        <div class="week-card reveal">
+          <div class="week-num">01</div>
+          <div class="week-icon">🪞</div>
+          <h4>Identity & Self-Worth</h4>
+          <p>Who are you really? What makes you, <em>you</em>? We dig into confidence, self-image, and why you matter — just as you are.</p>
+        </div>
+        <div class="week-card reveal">
+          <div class="week-num">02</div>
+          <div class="week-icon">🧠</div>
+          <h4>Mental Health & Emotions</h4>
+          <p>Stress, anxiety, sadness, anger — we talk about it all. No shame. Learn how to deal with the weight you carry every day.</p>
+        </div>
+        <div class="week-card reveal">
+          <div class="week-num">03</div>
+          <div class="week-icon">🤝</div>
+          <h4>Relationships & Respect</h4>
+          <p>Friendships, peer pressure, conflict, boundaries — how do you treat people and how should people treat you?</p>
+        </div>
+        <div class="week-card reveal">
+          <div class="week-num">04</div>
+          <div class="week-icon">🎯</div>
+          <h4>Purpose & Future</h4>
+          <p>Where are you headed? We close out with goal-setting, leadership, and locking in what kind of life you're building.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERKS -->
+<section>
+  <div class="perks reveal">
+    <div class="section-title">WHAT YOU <span class="accent">GET</span></div>
+    <div class="perks-list">
+      <div class="perk-chip"><span>🍕</span> Free Food</div>
+      <div class="perk-chip"><span>🎮</span> Games</div>
+      <div class="perk-chip"><span>🎁</span> Giveaways</div>
+      <div class="perk-chip"><span>🏆</span> Prizes</div>
+      <div class="perk-chip"><span>📓</span> Your Own Journal</div>
+      <div class="perk-chip"><span>🎤</span> Real Mentors</div>
+      <div class="perk-chip"><span>🤫</span> Safe Space, No Judgment</div>
+      <div class="perk-chip"><span>🏅</span> Certificate of Completion</div>
+      <div class="perk-chip"><span>💬</span> Small Group Talks</div>
+      <div class="perk-chip"><span>🌟</span> Community & Connection</div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP FORM -->
+<section id="signup">
+  <div class="signup-section">
+    <div class="signup-inner">
+      <div class="signup-header reveal">
+        <div class="section-title">SAVE YOUR <span class="accent">SPOT.</span></div>
+        <p>Seats are limited. Register below and we'll hit you with all the details. It's free — just show up.</p>
+      </div>
+
+      <div class="form-card reveal">
+        <!-- FORM STATE -->
+        <div id="formState">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="firstName" placeholder="Your first name" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="lastName" placeholder="Your last name" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Age</label>
+              <select id="age">
+                <option value="" disabled selected>Select your age</option>
+                <option>12</option><option>13</option><option>14</option>
+                <option>15</option><option>16</option><option>17</option><option>18</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Group</label>
+              <select id="group">
+                <option value="" disabled selected>Girls or Boys session?</option>
+                <option value="girls">Girls Session — Knowing My Worth</option>
+                <option value="boys">Boys Session — Strength With Purpose</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Phone / Email</label>
+            <input type="text" id="contact" placeholder="Where should we reach you?" />
+          </div>
+
+          <div class="form-group">
+            <label>Parent / Guardian Name</label>
+            <input type="text" id="guardian" placeholder="Parent or guardian's full name" />
+          </div>
+
+          <div class="form-group">
+            <label>Parent / Guardian Phone</label>
+            <input type="tel" id="guardianPhone" placeholder="Parent or guardian contact number" />
+          </div>
+
+          <div class="form-group">
+            <label>Anything you want us to know? <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+            <textarea id="note" placeholder="Questions, concerns, something you're hoping to get out of this..."></textarea>
+          </div>
+
+          <div style="margin-bottom: 28px;">
+            <label class="checkbox-label">
+              <input type="checkbox" id="agreeTerms" />
+              <span class="custom-check"></span>
+              I confirm the participant is between ages 12–18 and I have parental/guardian permission to register.
+            </label>
+            <label class="checkbox-label" style="margin-top:10px">
+              <input type="checkbox" id="agreeUpdates" />
+              <span class="custom-check"></span>
+              Send me updates about this event and future programs. (Optional)
+            </label>
+          </div>
+
+          <button class="submit-btn" onclick="handleSubmit()">
+            ✊ COUNT ME IN — REGISTER FREE
+          </button>
+
+          <p class="form-note">
+            This event is 100% free. No cost, no catch.<br>
+            Sheriff Temple AOH Church of God · 601 E. Vine St, Champaign, IL 61820
+          </p>
+        </div>
+
+        <!-- SUCCESS STATE -->
+        <div class="success-state" id="successState">
+          <span class="success-emoji">🎉</span>
+          <h3>YOU'RE REGISTERED!</h3>
+          <p>
+            We've got you locked in. Get ready for something real.<br><br>
+            <strong style="color:var(--gold)">Dates to remember:</strong><br>
+            May 22 at 7PM · May 24 at 5PM · May 29 at 7PM · May 30 at 7PM<br><br>
+            <strong style="color:var(--gold)">Location:</strong><br>
+            601 E. Vine Street, Champaign, IL 61820<br><br>
+            Questions? Call <strong style="color:#fff">217-359-8546</strong> or email <strong style="color:#fff">admin@staoh.com</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section>
+  <div class="location reveal">
+    <div class="section-title">WHERE TO <span class="accent">FIND US</span></div>
+    <div class="location-card">
+      <div class="loc-item">
+        <h4>📍 Address</h4>
+        <p>Sheriff Temple Apostolic Overcoming Holy Church of God<br>601 E. Vine Street<br>Champaign, Illinois 61820</p>
+      </div>
+      <div class="loc-item">
+        <h4>📞 Contact</h4>
+        <p>Church Office:<br><strong style="color:#fff">217-359-8546</strong><br><br>Email:<br><strong style="color:#fff">admin@staoh.com</strong></p>
+      </div>
+      <div class="loc-item">
+        <h4>🗓️ Dates & Times</h4>
+        <p>
+          May 22 — 7:00 PM<br>
+          May 24 — 5:00 PM<br>
+          May 29 — 7:00 PM<br>
+          May 30 — 7:00 PM
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-tagline">YOU MATTER. YOUR VOICE MATTERS. THIS IS A SPACE FOR US.</div>
+  <p>Presented by <strong>Pastor James Wright</strong> · Sheriff Temple AOH Church of God · Champaign, Illinois</p>
+  <p style="margin-top:8px;">A Space For Us · Mental Health Awareness Month Youth Empowerment Series · May 2025</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Checkbox interaction
+  document.querySelectorAll('.checkbox-label').forEach(label => {
+    label.addEventListener('click', function() {
+      const cb = this.querySelector('input[type="checkbox"]');
+      cb.checked = !cb.checked;
+    });
+  });
+
+  // Form submission
+  function handleSubmit() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const age = document.getElementById('age').value;
+    const group = document.getElementById('group').value;
+    const contact = document.getElementById('contact').value.trim();
+    const guardian = document.getElementById('guardian').value.trim();
+    const agreed = document.getElementById('agreeTerms').checked;
+
+    if (!firstName || !lastName || !age || !group || !contact || !guardian) {
+      shakeForm();
+      return;
+    }
+    if (!agreed) {
+      alert('Please confirm parental/guardian permission to register.');
+      return;
+    }
+
+    document.getElementById('formState').style.display = 'none';
+    const success = document.getElementById('successState');
+    success.style.display = 'block';
+    success.querySelector('h3').textContent = `YOU'RE IN, ${firstName.toUpperCase()}! 🔥`;
+    window.scrollTo({ top: document.getElementById('signup').offsetTop - 80, behavior: 'smooth' });
+  }
+
+  function shakeForm() {
+    const card = document.querySelector('.form-card');
+    card.style.animation = 'shake 0.4s ease';
+    setTimeout(() => card.style.animation = '', 400);
+  }
+
+  // Add shake keyframe
+  const style = document.createElement('style');
+  style.textContent = `@keyframes shake {
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-8px)}
+    40%{transform:translateX(8px)}
+    60%{transform:translateX(-6px)}
+    80%{transform:translateX(6px)}
+  }`;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
